@@ -1,4 +1,4 @@
-const youtubeUrl = "https://youtube.com/live/mNs2TJ4UbXU?feature=share";
+const youtubeUrl = "https://youtube.com/live/uXNUytlyuOM?feature=share";
 const gateStage = document.querySelector("[data-gate-stage]");
 const gateToggle = document.querySelector(".gate-toggle");
 const gateInstruction = document.querySelector(".gate-instruction");
@@ -8,8 +8,76 @@ const templeAudio = document.querySelector("[data-temple-audio]");
 const soundToggle = document.querySelector("[data-sound-toggle]");
 const soundLabel = document.querySelector("[data-sound-label]");
 const soundStatus = document.querySelector("[data-sound-status]");
+const eventStartTimeElements = document.querySelectorAll("[data-event-timezone]");
 const streamLabel = "Watch the livestream on YouTube";
 const comingSoonLabel = "YouTube livestream link coming soon";
+const eventStartInMelbourne = {
+  year: 2026,
+  month: 12,
+  day: 6,
+  hour: 10,
+  minute: 0,
+};
+
+function getUtcInstantForLocalTime(localDateTime, timeZone) {
+  const localTimestamp = Date.UTC(
+    localDateTime.year,
+    localDateTime.month - 1,
+    localDateTime.day,
+    localDateTime.hour,
+    localDateTime.minute,
+  );
+  const formatter = new Intl.DateTimeFormat("en-AU", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  });
+  let timestamp = localTimestamp;
+
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const parts = formatter.formatToParts(new Date(timestamp)).reduce((values, part) => {
+      if (part.type !== "literal") values[part.type] = Number(part.value);
+      return values;
+    }, {});
+    const displayedAsUtc = Date.UTC(
+      parts.year,
+      parts.month - 1,
+      parts.day,
+      parts.hour,
+      parts.minute,
+      parts.second,
+    );
+    timestamp += localTimestamp - displayedAsUtc;
+  }
+
+  return new Date(timestamp);
+}
+
+function setEventStartTimes() {
+  const eventInstant = getUtcInstantForLocalTime(
+    eventStartInMelbourne,
+    "Australia/Melbourne",
+  );
+
+  eventStartTimeElements.forEach((element) => {
+    const formatter = new Intl.DateTimeFormat("en-AU", {
+      timeZone: element.dataset.eventTimezone,
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    });
+    element.dateTime = eventInstant.toISOString();
+    element.textContent = formatter.format(eventInstant);
+  });
+}
 
 function setStreamLink(element) {
   if (youtubeUrl) {
@@ -90,3 +158,4 @@ invitationDialog.addEventListener("click", (event) => {
 });
 
 setStreamLink(streamLink);
+setEventStartTimes();

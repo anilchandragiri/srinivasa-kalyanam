@@ -126,14 +126,20 @@ button { font: inherit; }
 .gate-stage.is-open .gate-action-label { opacity: 0; }
 .gate-stage.is-open .gate-instruction { color: #fff0bd; }
 .invitation-dialog { position: fixed; inset: 0; display: none; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; color: #fff0c7; background: radial-gradient(ellipse at 50% 46%, rgba(247, 211, 133, .32), transparent 48%), repeating-radial-gradient(circle at 50% 46%, transparent 0 58px, rgba(238, 198, 112, .055) 60px 62px, transparent 64px 108px), radial-gradient(ellipse at 50% 110%, rgba(143, 50, 29, .58), transparent 52%), linear-gradient(135deg, #66281d 0%, #382014 48%, #684721 100%); }
-.invitation-dialog[open] { display: flex; align-items: center; justify-content: center; }
+.invitation-dialog[open] { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 70px 12px 16px; }
 .invitation-dialog::backdrop { background: radial-gradient(ellipse at center, rgba(125, 61, 29, .74), rgba(32, 18, 12, .9)), linear-gradient(135deg, rgba(112, 38, 28, .8), rgba(48, 29, 13, .82)); backdrop-filter: blur(7px) saturate(1.35); }
 .invitation-poster { position: relative; flex: 0 1 auto; width: fit-content; max-width: calc(100vw - 24px); border: 4px solid #d5ad5c; background: #f5e8c6; box-shadow: 0 0 0 2px rgba(48, 30, 11, .8), 0 16px 48px rgba(14, 8, 3, .65); }
-.invitation-image { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 32px); object-fit: contain; }
+.invitation-image { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 220px); object-fit: contain; }
 .invitation-stream-hotspot { position: absolute; z-index: 1; top: 43.5%; left: 13%; width: 74%; height: 8.5%; cursor: pointer; }
 .invitation-stream-hotspot:hover { background: rgba(153, 43, 34, .07); }
 .invitation-stream-hotspot:focus-visible { outline: 3px solid #9b3028; outline-offset: -4px; }
 .invitation-stream-hotspot[aria-disabled="true"] { pointer-events: none; }
+.timezone-panel { flex: 0 0 auto; width: min(100%, 560px); padding: 12px 16px 14px; border: 1px solid rgba(220, 183, 103, .78); color: #fff0c7; background: linear-gradient(135deg, rgba(55, 27, 15, .94), rgba(96, 42, 24, .9)); box-shadow: inset 0 0 0 3px rgba(255, 224, 144, .1), 0 8px 24px rgba(18, 9, 3, .48); text-align: center; }
+.timezone-panel h2 { margin: 0 0 9px; color: #f2d995; font-family: var(--serif); font-size: 15px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.timezone-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.timezone-item { display: grid; min-width: 0; gap: 5px; align-content: center; padding: 9px 5px; border: 1px solid rgba(220, 183, 103, .38); background: rgba(31, 17, 10, .45); }
+.timezone-item span { color: #e7c77f; font-size: 9px; font-weight: 600; letter-spacing: .045em; }
+.timezone-item time { color: #fff4d8; font-family: var(--serif); font-size: 15px; font-weight: 600; white-space: nowrap; }
 .invitation-close { position: fixed; z-index: 1; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(242, 217, 149, .8); border-radius: 50%; color: #fff0c7; background: rgba(38, 24, 10, .9); font-size: 27px; cursor: pointer; }
 .invitation-close:focus-visible { outline: 3px solid #fff0bd; outline-offset: 3px; }
 .sound-controls { position: fixed; z-index: 2; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); display: grid; gap: 5px; }
@@ -179,6 +185,12 @@ button { font: inherit; }
   .gate-instruction { bottom: 45px; max-width: 90%; font-size: 13px; text-align: center; }
   .invitation-poster { border-width: 3px; }
   .sound-toggle { min-height: 42px; padding: 0 10px; font-size: 10px; }
+  .invitation-dialog[open] { gap: 9px; padding: 62px 10px 12px; }
+  .timezone-panel { padding: 8px 12px 10px; }
+  .timezone-panel h2 { margin-bottom: 6px; font-size: 12px; }
+  .timezone-grid { grid-template-columns: 1fr; gap: 5px; }
+  .timezone-item { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 9px; text-align: left; }
+  .timezone-item time { font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
