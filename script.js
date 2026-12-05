@@ -46,7 +46,7 @@ function updateEventDetails() {
 }
 
 function openDetails(name) {
-  deityName.textContent = name || "Lord Balaji (Venkateswara)";
+  deityName.textContent = name || "Lord Srinivasa (Venkateswara)";
   if (!dialog.open) dialog.showModal();
 }
 
@@ -55,7 +55,7 @@ document.querySelectorAll(".deity-card").forEach((card) => {
 });
 
 document.querySelectorAll("[data-open-details]").forEach((button) => {
-  button.addEventListener("click", () => openDetails("Lord Balaji, Goddess Padmavati, Sridevi & Bhudevi"));
+  button.addEventListener("click", () => openDetails("Lord Srinivasa, Sridevi & Bhudevi"));
 });
 
 document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
